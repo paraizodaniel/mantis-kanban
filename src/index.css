@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2a2f3f;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #5a6478;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e2e5ea;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b95a8;
+}
+
+/* Drag overlay */
+.dragging-card {
+  opacity: 0.9;
+  transform: rotate(2deg) scale(1.02);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  cursor: grabbing !important;
+}
+
+/* Smooth transitions for cards */
+.kanban-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.kanban-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Column drop indicator */
+.column-drop-active {
+  background: rgba(99, 102, 241, 0.08);
+  border: 2px dashed #6366f1;
+}
+
+.dark .column-drop-active {
+  background: rgba(99, 102, 241, 0.12);
+}
+
+/* Focus styles */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Transition utilities */
+.transition-fast {
+  transition: all 0.15s ease;
+}
